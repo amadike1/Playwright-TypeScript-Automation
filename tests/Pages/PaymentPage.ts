@@ -11,17 +11,17 @@ export class PaymentPage {
 
     constructor(page: Page) {
         this.page = page;
-        this.nameOnCard = page.locator("input[data-qa='name-on-card']");
-        this.cardNumber = page.locator("input[data-qa='card-number']");
-        this.cvc = page.locator("input[data-qa='cvc']");
-        this.expiryMonth = page.locator("input[data-qa='expiry-month']");
-        this.expiryYear = page.locator("input[data-qa='expiry-year']");
-        this.payButton = page.locator("#submit");
+        this.nameOnCard = page.locator('[data-qa="name-on-card"]');
+        this.cardNumber = page.locator('[data-qa="card-number"]');
+        this.cvc = page.locator('[data-qa="cvc"]');
+        this.expiryMonth = page.locator('[data-qa="expiry-month"]');
+        this.expiryYear = page.locator('[data-qa="expiry-year"]');
+        this.payButton = page.locator('[data-qa="pay-button"]');
     }
 
-    async fillPaymentDetails(name: string, number: string, cvc: string, month: string, year: string) {
+    async fillPaymentDetails(name: string, cardNumber: string, cvc: string, month: string, year: string) {
         await this.nameOnCard.fill(name);
-        await this.cardNumber.fill(number);
+        await this.cardNumber.fill(cardNumber);
         await this.cvc.fill(cvc);
         await this.expiryMonth.fill(month);
         await this.expiryYear.fill(year);

@@ -24,7 +24,7 @@ export class CartPage extends BasePage {
         await expect(this.proceedToCheckoutBtn).toBeVisible({ timeout: 15000 });
         await this.proceedToCheckoutBtn.click({ force: true });
     }
-
+    
     async clickRegisterLoginFromCheckoutModal() {
         await expect(this.checkoutModal).toBeVisible({ timeout: 15000 });
         await this.registerLoginLink.click();

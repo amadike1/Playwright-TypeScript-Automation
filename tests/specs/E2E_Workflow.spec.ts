@@ -1,19 +1,39 @@
 import { test } from '@playwright/test';
 import { HomePage } from '../Pages/HomePage';
-import { AccountInformationPage } from '../Pages/AccountInformationPage'; 
+import { AccountInformationPage } from '../Pages/AccountInformationPage';
+import { CheckoutPage } from '../Pages/CheckoutPage';
+import { PaymentPage } from '../Pages/PaymentPage';
 
-test('Test Case 14: Place Order while Registering', async ({ page }) => {
+test('Full E2E Flow: Register, Buy, and Pay', async ({ page }) => {
     const home = new HomePage(page);
-    const accountInfo = new AccountInformationPage(page);
-    
-    await home.navigate();
-    
-    // Use the POM object, not a raw locator
-    await home.signupLoginLink.click();
+    const account = new AccountInformationPage(page);
+    const checkout = new CheckoutPage(page);
+    const payment = new PaymentPage(page);
 
-    // Call the method exactly as defined in the class above
-    await accountInfo.fillAccountDetails("Password123");
+    await home.navigate();
+    await home.signupLoginLink.click();
+    await account.fillAccountDetails({
+        password: 'Password123',
+        firstName: 'John',
+        lastName: 'Doe',
+        address: '123 Main St',
+        country: 'United States',
+        state: 'Texas',
+        city: 'Dallas',
+        zipcode: '75001',
+        mobile: '1234567890'
+    });
+
+    await home.productsLink.click();
+    await home.cartLink.click();
+    await checkout.proceedBtn.click();
+    await checkout.placeOrder('Deliver to front door');
     
-    // Handle the continue button
-    await accountInfo.clickContinue();
+    await payment.fillPaymentDetails({
+        name: 'John Doe',
+        number: '1234567890123456',
+        cvc: '123',
+        month: '12',
+        year: '2028'
+    });
 });
