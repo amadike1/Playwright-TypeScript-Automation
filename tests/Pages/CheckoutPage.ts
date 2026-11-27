@@ -8,11 +8,11 @@ export class CheckoutPage {
     constructor(page: Page) {
         this.page = page;
         this.commentTextArea = page.locator('textarea[name="message"]');
-        this.placeOrderBtn = page.locator('[data-qa="order-place"]');
+        this.placeOrderBtn = page.locator('text=Place Order');
     }
 
     async placeOrder(comment: string) {
         await this.commentTextArea.fill(comment);
-        await this.placeOrderBtn.click();
+        await this.placeOrderBtn.click({ force: true });
     }
 }

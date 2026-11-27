@@ -9,7 +9,7 @@ export class CommonPage extends BasePage {
 
     constructor(page: Page) {
         super(page);
-        this.subscriptionEmail = page.locator("#susbscribe_email");
+        this.subscriptionEmail = page.locator("#subscribe_email");
         this.subscribeBtn = page.locator("#subscribe");
         this.successMessage = page.locator(".alert-success");
         this.scrollUpBtn = page.locator("#scrollUp");
