@@ -16,4 +16,12 @@ export class ContactUsPage {
         this.message = page.locator("#message");
         this.submitBtn = page.locator("input[data-qa='submit-button']");
     }
+
+    async submitContactForm(name: string, email: string, subject: string, message: string) {
+        await this.name.fill(name);
+        await this.email.fill(email);
+        await this.subject.fill(subject);
+        await this.message.fill(message);
+        await this.submitBtn.click();
+    }
 }
